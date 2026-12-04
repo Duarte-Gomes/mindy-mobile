@@ -9,7 +9,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>A câmara é usada para ler o código de barras dos produtos.</string>
 	<key>CFBundleDisplayName</key>
-        <string>O Meu Animal Scanner</string>
+        <string>O Meu Animal Mobile</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

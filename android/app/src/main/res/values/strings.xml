@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">O Meu Animal Scanner</string>
-    <string name="title_activity_main">O Meu Animal Scanner</string>
-    <string name="package_name">pt.omeuanimal.scanner</string>
-    <string name="custom_url_scheme">pt.omeuanimal.scanner</string>
+    <string name="app_name">O Meu Animal Mobile</string>
+    <string name="title_activity_main">O Meu Animal Mobile</string>
+    <string name="package_name">pt.omeuanimal.mobile</string>
+    <string name="custom_url_scheme">pt.omeuanimal.mobile</string>
 </resources>

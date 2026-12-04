@@ -1,4 +1,4 @@
-# O Meu Animal Scanner
+# O Meu Animal Mobile
 
 App Ionic + Capacitor (Angular) que lê o código de barras de um produto e mostra a informação
 dele: foto, marca, peso, preço, disponibilidade, categoria e os textos da ficha da loja
