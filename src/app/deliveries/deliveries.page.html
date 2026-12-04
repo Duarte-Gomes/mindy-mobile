@@ -1,0 +1,99 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button />
+    </ion-buttons>
+    <ion-title>Entregas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="load()" [disabled]="loading()" aria-label="Atualizar">
+        <ion-icon slot="icon-only" name="refresh-outline" />
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-segment [value]="view()" (ionChange)="setView($any($event.detail.value))" aria-label="Vista">
+      <ion-segment-button value="map">
+        <ion-label>Mapa</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="list">
+        <ion-label>Lista</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [scrollY]="view() === 'list'">
+  @if (view() === 'list') {
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content />
+  </ion-refresher>
+  }
+
+  <div class="info" [class.floating]="view() === 'map'">
+    <div class="status" role="status">
+      @if (loading()) {
+      <ion-spinner name="crescent" />
+      <span>{{ locating() ? 'A obter a localização…' : 'A carregar as entregas…' }}</span>
+      } @else if (error(); as message) {
+      <ion-text color="danger">{{ message }}</ion-text>
+      } @else {
+      <span>
+        {{ deliveries().length }} {{ deliveries().length === 1 ? 'entrega' : 'entregas' }} @if (unlocated().length) { ·
+        {{ unlocated().length }} sem lugar no mapa }
+      </span>
+      }
+    </div>
+    @for (note of notes(); track note) {
+    <p class="note">{{ note }}</p>
+    }
+  </div>
+
+  <div class="map-wrap" [hidden]="view() !== 'map'">
+    <div #map class="map" role="region" aria-label="Mapa das entregas"></div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="dot online"></i>Online</span>
+      <span><i class="dot manual"></i>Manual</span>
+    </div>
+  </div>
+
+  @if (view() === 'list') { @if (!loading() && !error() && !deliveries().length) {
+  <p class="empty">Não há encomendas por entregar.</p>
+  }
+  <ion-list>
+    @for (d of deliveries(); track d.key) {
+    <ion-item>
+      <ion-label>
+        <h2>
+          <ion-badge [color]="d.source === 'online' ? 'primary' : 'tertiary'">{{ d.number }}</ion-badge>
+          {{ d.name }}
+        </h2>
+        @let lines = addressLines(d); @if (lines[0] || lines[1]) {
+        <p>{{ lines[0] }}@if (lines[0] && lines[1]) {<br />}{{ lines[1] }}</p>
+        } @else {
+        <p>Sem morada</p>
+        }
+        <p class="meta">
+          @if (d.distance !== null) {
+          <strong>{{ formatDistance(d.distance) }}</strong> · } {{ details(d) }}
+        </p>
+      </ion-label>
+      <div slot="end" class="actions">
+        @if (d.lat !== null) {
+        <ion-button fill="clear" (click)="showOnMap(d)" [attr.aria-label]="'Ver ' + d.number + ' no mapa'">
+          <ion-icon slot="icon-only" name="map-outline" />
+        </ion-button>
+        } @if (phoneOf(d); as phone) {
+        <ion-button fill="clear" (click)="call(phone)" [attr.aria-label]="'Ligar a ' + d.name">
+          <ion-icon slot="icon-only" name="call-outline" />
+        </ion-button>
+        } @if (lines[0] || lines[1]) {
+        <ion-button fill="clear" (click)="navigate(d)" [attr.aria-label]="'Navegar até ' + d.number">
+          <ion-icon slot="icon-only" name="navigate-outline" />
+        </ion-button>
+        }
+      </div>
+    </ion-item>
+    }
+  </ion-list>
+  }
+</ion-content>

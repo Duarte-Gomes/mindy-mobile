@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
   IonButton,
+  IonButtons,
   IonContent,
   IonHeader,
   IonIcon,
@@ -11,6 +12,7 @@ import {
   IonLabel,
   IonList,
   IonListHeader,
+  IonMenuButton,
   IonNote,
   IonSpinner,
   IonThumbnail,
@@ -50,6 +52,7 @@ function readHistory(): Recent[] {
   imports: [
     FormsModule,
     IonButton,
+    IonButtons,
     IonContent,
     IonHeader,
     IonIcon,
@@ -58,6 +61,7 @@ function readHistory(): Recent[] {
     IonLabel,
     IonList,
     IonListHeader,
+    IonMenuButton,
     IonNote,
     IonSpinner,
     IonThumbnail,

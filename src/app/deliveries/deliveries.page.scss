@@ -1,0 +1,174 @@
+ion-content {
+  --online: var(--ion-color-primary);
+  --manual: var(--ion-color-tertiary);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  color: var(--ion-color-step-600, var(--ion-color-medium));
+
+  ion-spinner {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.note {
+  margin: 0 16px 8px;
+  font-size: 0.85rem;
+  color: var(--ion-color-step-600, var(--ion-color-medium));
+}
+
+.empty {
+  text-align: center;
+  margin: 32px 16px;
+  color: var(--ion-color-step-600, var(--ion-color-medium));
+}
+
+.info.floating {
+  position: absolute;
+  top: 8px;
+  left: 56px;
+  right: 8px;
+  z-index: 600;
+  border-radius: 12px;
+  background: var(--ion-background-color, #fff);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+
+  .note:last-child {
+    padding-bottom: 8px;
+  }
+}
+
+.map-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+}
+
+.legend {
+  position: absolute;
+  left: 10px;
+  bottom: 24px;
+  z-index: 500;
+  display: flex;
+  gap: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #222;
+  font-size: 0.8rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+
+  &.online {
+    background: var(--online);
+  }
+
+  &.manual {
+    background: var(--manual);
+  }
+}
+
+ion-label h2 ion-badge {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.meta {
+  margin-top: 4px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+}
+
+// The pins and popups are made by Leaflet, outside this component's view
+:host ::ng-deep {
+  // Leaflet positions .pin-marker with its own transform, so the shape is the inner .pin
+  .pin-marker {
+    background: none;
+    border: 0;
+  }
+
+  .pin {
+    width: 28px;
+    height: 28px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    span {
+      display: block;
+      transform: rotate(45deg);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+  }
+
+  .pin-online {
+    background: var(--online);
+  }
+
+  .pin-manual {
+    background: var(--manual);
+  }
+
+  .pin-mixed {
+    background: linear-gradient(90deg, var(--online) 50%, var(--manual) 50%);
+  }
+
+  .popup {
+    min-width: 180px;
+    max-height: 260px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+  }
+
+  .popup-item + .popup-item {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+  }
+
+  .popup-meta {
+    margin-top: 2px;
+    color: #555;
+  }
+
+  .popup-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+
+    button {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 0;
+      background: var(--online);
+      color: var(--ion-color-primary-contrast, #fff);
+      font-weight: 600;
+    }
+  }
+}

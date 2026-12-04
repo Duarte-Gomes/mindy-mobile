@@ -1,3 +1,30 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <ion-menu contentId="main" type="overlay">
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>O Meu Animal</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list lines="none">
+        @for (page of pages; track page.url) {
+          <ion-menu-toggle [autoHide]="false">
+            <ion-item
+              button
+              [routerLink]="page.url"
+              routerLinkActive="selected"
+              #rla="routerLinkActive"
+              [attr.aria-current]="rla.isActive ? 'page' : null"
+              routerDirection="root"
+              detail="false"
+            >
+              <ion-icon slot="start" [name]="page.icon" aria-hidden="true" />
+              <ion-label>{{ page.title }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        }
+      </ion-list>
+    </ion-content>
+  </ion-menu>
+  <ion-router-outlet id="main"></ion-router-outlet>
 </ion-app>

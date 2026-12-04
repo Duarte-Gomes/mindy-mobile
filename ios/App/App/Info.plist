@@ -8,6 +8,8 @@
 	<string>en</string>
 	<key>NSCameraUsageDescription</key>
 	<string>A câmara é usada para ler o código de barras dos produtos.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>A localização é usada para ordenar as entregas pela distância a que estão.</string>
 	<key>CFBundleDisplayName</key>
         <string>O Meu Animal Mobile</string>
 	<key>CFBundleExecutable</key>
