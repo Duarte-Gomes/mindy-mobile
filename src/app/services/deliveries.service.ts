@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { AuthService } from './auth.service';
 import { Capacitor } from '@capacitor/core';
 import { Geolocation } from '@capacitor/geolocation';
 
@@ -48,6 +49,7 @@ export type Located = { position: LatLng; error?: undefined } | { position: null
 
 @Injectable({ providedIn: 'root' })
 export class DeliveriesService {
+  private readonly auth = inject(AuthService);
   /** The phone's current location (asks for permission the first time) */
   async locate(): Promise<Located> {
     try {
@@ -81,7 +83,9 @@ export class DeliveriesService {
   async list(from: LatLng | null): Promise<DeliveriesResult> {
     const params = from ? `?lat=${from.lat.toFixed(6)}&lng=${from.lng.toFixed(6)}` : '';
     // Addresses never looked up before are located one per second, so the first load can be slow
-    const res = await fetch(`${environment.apiUrl}/deliveries${params}`, { signal: AbortSignal.timeout(90000) });
+    const res = await this.auth.fetch(`${environment.apiUrl}/deliveries${params}`, {
+      signal: AbortSignal.timeout(90000),
+    });
     if (!res.ok) throw new Error(`A API respondeu ${res.status}`);
     return res.json();
   }

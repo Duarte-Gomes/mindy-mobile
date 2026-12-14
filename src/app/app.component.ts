@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import {
   IonApp,
@@ -16,7 +16,8 @@ import {
   IonToolbar,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { barcodeOutline, carOutline } from 'ionicons/icons';
+import { barcodeOutline, carOutline, logOutOutline } from 'ionicons/icons';
+import { AuthService } from './services/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -41,6 +42,7 @@ import { barcodeOutline, carOutline } from 'ionicons/icons';
   ],
 })
 export class AppComponent {
+  protected readonly auth = inject(AuthService);
   /** The side menu */
   readonly pages = [
     { title: 'Produtos', url: '/home', icon: 'barcode-outline' },
@@ -48,6 +50,6 @@ export class AppComponent {
   ];
 
   constructor() {
-    addIcons({ barcodeOutline, carOutline });
+    addIcons({ barcodeOutline, carOutline, logOutOutline });
   }
 }

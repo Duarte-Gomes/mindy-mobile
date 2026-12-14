@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { AuthService } from './auth.service';
 import { environment } from '../../environments/environment';
 
 /** A product as the Mindy API returns it (GET /api/products) */
@@ -35,6 +36,7 @@ const withoutLeadingZeros = (code: string) => code.replace(/^0+/, '');
 
 @Injectable({ providedIn: 'root' })
 export class ProductsService {
+  private readonly auth = inject(AuthService);
   private products: Product[] = [];
   private loadedAt = 0;
   private loading?: Promise<Product[]>;
@@ -67,7 +69,7 @@ export class ProductsService {
   }
 
   private async load(): Promise<Product[]> {
-    const res = await fetch(`${environment.apiUrl}/products`, { signal: AbortSignal.timeout(20000) });
+    const res = await this.auth.fetch(`${environment.apiUrl}/products`, { signal: AbortSignal.timeout(20000) });
     if (!res.ok) throw new Error(`A API respondeu ${res.status}`);
     this.products = await res.json();
     this.loadedAt = Date.now();

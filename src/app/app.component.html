@@ -23,6 +23,14 @@
             </ion-item>
           </ion-menu-toggle>
         }
+        @if (auth.token()) {
+          <ion-menu-toggle [autoHide]="false">
+            <ion-item button detail="false" (click)="auth.logout()">
+              <ion-icon slot="start" name="log-out-outline" aria-hidden="true" />
+              <ion-label>Sair</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        }
       </ion-list>
     </ion-content>
   </ion-menu>
